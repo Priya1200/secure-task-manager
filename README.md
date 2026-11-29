@@ -39,6 +39,18 @@ The application lives in [`taskmanager/`](taskmanager/). Users register, log in 
 | Server | gunicorn inside a non-root container; `/health` endpoint for probes |
 | Database | SQLite through SQLAlchemy, on a persistent volume in Kubernetes |
 
+### Interface
+
+The interface is a 3D glass-style theme built with plain HTML, CSS and a small JavaScript file. It uses no CDN and no inline scripts, so the strict Content-Security-Policy stays in force.
+
+| Feature | Detail |
+|---|---|
+| Visual design | Animated 3D background, rotating 3D cube on the home page, glass cards with mouse-tilt effect |
+| Themes | Dark and light mode with a toggle; the choice is remembered in the browser |
+| Tasks page | Live counters, completion ring, All / Active / Done filter, instant search (press `/`) |
+| Safety and feedback | Custom confirmation before delete, toast messages, password strength meter, show / hide password |
+| Accessibility | Keyboard focus styles, reduced-motion support, responsive layout for phones |
+
 ### Security built into the application
 
 Each control below is covered by an automated test.
@@ -251,6 +263,16 @@ The application and the pipeline around it are complete and working end to end.
 | Live cloud deployment | Planned |
 
 ---
+
+## Running the Demo
+
+After a VM restart, one command starts everything and opens the application:
+
+```bash
+~/start-demo.sh      # starts Minikube, waits for the pod, then port-forwards to http://localhost:8081
+```
+
+Jenkins runs at `http://localhost:8080`. Users and tasks survive pod restarts because the database lives on a PersistentVolume.
 
 ## Limitations
 
