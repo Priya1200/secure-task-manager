@@ -228,37 +228,6 @@ secure-task-manager/
 
 ---
 
-## Getting Started
-
-```bash
-# Clone the repository
-git clone https://github.com/Priya1200/secure-task-manager.git
-cd secure-task-manager/taskmanager
-
-# Run the tests, then the application locally
-python3 -m venv ~/tm-venv && . ~/tm-venv/bin/activate
-pip install -r requirements-dev.txt
-python -m pytest -q tests --cov=app
-export SECRET_KEY=$(python3 -c 'import secrets; print(secrets.token_hex(32))')
-python wsgi.py                          # open http://localhost:5000
-
-# Build and run the image
-docker build -t taskmanager:1.0 .
-docker run -d -p 5000:5000 -e SECRET_KEY="$SECRET_KEY" --name taskmanager taskmanager:1.0
-
-# Deploy to Minikube (the Jenkins pipeline does this automatically)
-minikube start --driver=docker
-kubectl create namespace taskmanager
-kubectl -n taskmanager create secret generic taskmanager-secrets --from-literal=secret_key="$SECRET_KEY"
-kubectl apply -f k8s/taskmanager.yaml
-kubectl -n taskmanager port-forward svc/taskmanager 8081:80     # open http://localhost:8081
-
-# Ansible and Terraform
-cd ../ansible && ansible-playbook -i inventory.ini playbook.yml
-cd ../terraform && terraform init && terraform apply -auto-approve
-```
-
----
 
 ## Project Status
 
