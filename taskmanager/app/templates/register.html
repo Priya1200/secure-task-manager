@@ -1,11 +1,28 @@
 {% extends "base.html" %}
 {% block title %}Register{% endblock %}
+{% block bodyclass %}page-auth{% endblock %}
 {% block content %}
-<h2>Create an account</h2>
-<form method="post" id="register-form">
-  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <label>Username <input name="username" required minlength="3" maxlength="30" autocomplete="username"></label>
-  <label>Password <input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
-  <button type="submit">Register</button>
-</form>
+<section class="auth-wrap">
+  <div class="card auth tilt" data-tilt>
+    <div class="auth-badge"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
+    <h2>Create an account</h2>
+    <p class="sub">Free, private and takes ten seconds.</p>
+    <form method="post" id="register-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field"><span>Username</span>
+        <input name="username" required minlength="3" maxlength="30" autocomplete="username" placeholder="letters, digits, underscore">
+      </label>
+      <label class="field"><span>Password</span>
+        <div class="pw">
+          <input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="at least 8 characters" id="pw-new">
+          <button type="button" class="pw-toggle" aria-label="Show or hide password">Show</button>
+        </div>
+      </label>
+      <div class="meter" id="pw-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="hint" id="pw-hint">Use 8 or more characters. A mix of words, numbers and symbols is strongest.</p>
+      <button type="submit" class="btn primary big full">Register</button>
+    </form>
+    <p class="alt">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  </div>
+</section>
 {% endblock %}

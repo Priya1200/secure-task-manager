@@ -1,11 +1,26 @@
 {% extends "base.html" %}
 {% block title %}Log in{% endblock %}
+{% block bodyclass %}page-auth{% endblock %}
 {% block content %}
-<h2>Log in</h2>
-<form method="post" id="login-form">
-  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <label>Username <input name="username" required autocomplete="username"></label>
-  <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
-  <button type="submit">Log in</button>
-</form>
+<section class="auth-wrap">
+  <div class="card auth tilt" data-tilt>
+    <div class="auth-badge"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h2>Log in</h2>
+    <p class="sub">Welcome back. Your tasks are waiting.</p>
+    <form method="post" id="login-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field"><span>Username</span>
+        <input name="username" required autocomplete="username" placeholder="your_username">
+      </label>
+      <label class="field"><span>Password</span>
+        <div class="pw">
+          <input name="password" type="password" required autocomplete="current-password" placeholder="Your password">
+          <button type="button" class="pw-toggle" aria-label="Show or hide password">Show</button>
+        </div>
+      </label>
+      <button type="submit" class="btn primary big full">Log in</button>
+    </form>
+    <p class="alt">New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+  </div>
+</section>
 {% endblock %}
